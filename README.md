@@ -10,14 +10,14 @@ To see the components work together, [run the local reference stack](docs/quicks
 
 | Repository | Responsibility | First step |
 | --- | --- | --- |
-| [Relayna Deploy](https://github.com/Relayna/relayna-deploy) | Docker Compose, Helm, and deployment profiles | [Choose a profile](https://github.com/Relayna/relayna-deploy#deployment-profiles) |
-| [Relayna Examples](https://github.com/Relayna/relayna-examples) | Runnable clients, workers, and Cell workloads | [Run the examples](https://github.com/Relayna/relayna-examples#readme) |
-| [Relayna SDK](https://github.com/Relayna/relayna-sdk) | Python task submission, execution, and status reporting | [Run a Spooltail task](https://github.com/Relayna/relayna-sdk/blob/main/docs/quickstart-spooltail.md) |
-| [Relayna Spooltail](https://github.com/Relayna/relayna-spooltail) | Durable work, leases, and replayable events | [Inspect a task](https://github.com/Relayna/relayna-spooltail/blob/main/docs/dashboard.md) |
-| [Relayna Gateway](https://github.com/Relayna/relayna-gateway) | Task and inference access, routing, policy, and usage | [Register a task service](https://github.com/Relayna/relayna-gateway/blob/main/docs/relayna-task-services.md) |
-| [Relayna Cell](https://github.com/Relayna/relayna-cell) | Isolated execution, network policy, and audit evidence | [Set up a Linux host](https://github.com/Relayna/relayna-cell/blob/main/docs/linux-setup.md) |
-| [Relayna Studio](https://github.com/Relayna/relayna-studio) | Service registration, task investigation, and recovery | [Explore Studio](https://github.com/Relayna/relayna-studio/blob/main/docs/index.md) |
-| [Relayna Protocol](https://github.com/Relayna/relayna-protocol) | Shared contracts and compatibility checks | [Read the v1.0 contracts](https://github.com/Relayna/relayna-protocol/tree/main/contracts/v1.0) |
+| [Relayna Deploy](https://github.com/Relayna/relayna-deploy) · [Docs](https://relayna.github.io/relayna-deploy/) | Docker Compose, Helm, and deployment profiles | [Choose a profile](https://github.com/Relayna/relayna-deploy#deployment-profiles) |
+| [Relayna Examples](https://github.com/Relayna/relayna-examples) · [Docs](https://relayna.github.io/relayna-examples/) | Runnable clients, workers, and Cell workloads | [Run the examples](https://github.com/Relayna/relayna-examples#readme) |
+| [Relayna SDK](https://github.com/Relayna/relayna-sdk) · [Docs](https://relayna.github.io/relayna-sdk/) | Python task submission, execution, and status reporting | [Run a Spooltail task](https://github.com/Relayna/relayna-sdk/blob/main/docs/quickstart-spooltail.md) |
+| [Relayna Spooltail](https://github.com/Relayna/relayna-spooltail) · [Docs](https://relayna.github.io/relayna-spooltail/) | Durable work, leases, and replayable events | [Inspect a task](https://github.com/Relayna/relayna-spooltail/blob/main/docs/dashboard.md) |
+| [Relayna Gateway](https://github.com/Relayna/relayna-gateway) · [Docs](https://relayna.github.io/relayna-gateway/) | Task and inference access, routing, policy, and usage | [Register a task service](https://github.com/Relayna/relayna-gateway/blob/main/docs/relayna-task-services.md) |
+| [Relayna Cell](https://github.com/Relayna/relayna-cell) · [Docs](https://relayna.github.io/relayna-cell/) | Isolated execution, network policy, and audit evidence | [Set up a Linux host](https://github.com/Relayna/relayna-cell/blob/main/docs/linux-setup.md) |
+| [Relayna Studio](https://github.com/Relayna/relayna-studio) · [Docs](https://relayna.github.io/relayna-studio/) | Service registration, task investigation, and recovery | [Explore Studio](https://github.com/Relayna/relayna-studio/blob/main/docs/index.md) |
+| [Relayna Protocol](https://github.com/Relayna/relayna-protocol) · [Docs](https://relayna.github.io/relayna-protocol/) | Shared contracts and compatibility checks | [Read the v1.0 contracts](https://github.com/Relayna/relayna-protocol/tree/main/contracts/v1.0) |
 
 ## Documentation and releases
 
