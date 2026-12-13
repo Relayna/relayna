@@ -34,9 +34,9 @@ theme:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
+  - Component directory: components.md
   - Architecture: architecture.md
   - Deployment profiles: deployment-profiles.md
-  - Component directory: components.md
   - Releases and migration: releases.md
   - Roadmap: roadmap.md
 plugins:
