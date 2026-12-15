@@ -75,6 +75,7 @@ Choose one stable `interaction_id` per decision using the task ID syntax. Send a
 | --- | --- |
 | `answer` | The current `question_id` and a string answer as above. |
 | `approve` | The current approval `question_id` and `{"approved":true}` or `{"approved":false}` for `waiting_for_approval`. |
+| `finish` | An empty input object `{}` and the displayed `expected_revision` when the service offers an editable draft. |
 | `pause` or `resume` | An empty input object `{}` when the worker offers the action. |
 | `change_language` | Input such as `{"language":"Thai"}` if the service advertises it. |
 | `cancel` | Use the existing `POST /tasks/{task_id}/cancel` route when enabled. This reserved name never goes to `/interactions`. |
@@ -98,6 +99,22 @@ Look for a `feedback` event with the same `interaction_id` on this task's timeli
 Suppose a language change still targets revision 0. The worker reports `rejected` and stays at revision 1. It can include a safe `reason`. Keep secrets and submitted inputs out of status metadata. Once `change_language` is allowed, a fresh command with a new ID and `expected_revision` of 1 can change the target to Thai at revision 2.
 
 The worker can report `running`, `paused` or `revising` after a decision. Only `completed`, `failed` and `cancelled` end the task.
+
+### Review and finish a draft
+
+In the preview, a `running` event with `result.text` and `finish` in `allowed_actions` gives the user an editable draft. Show it immediately. When a content edit applies, hide the superseded text while the replacement is in progress. The translation worker starts the replacement without waiting for the older request to finish and tries to cancel obsolete work. A provider may still charge for work it already started.
+
+To accept the Thai draft at revision 2, send this command on the same task.
+
+```json
+{"interaction_id":"finish-9","action":"finish","input":{},"expected_revision":2}
+```
+
+The preview rejects a missing or stale revision. A successful Finish advances the revision to 3 and starts finalization. Wait for `completed` before starting a related task. By default, the preview keeps drafts open until the user finishes or cancels. Operators can configure a numeric `INTERACTIVE_WINDOW_SECONDS` for automatic completion. Disable any separate upstream edit timer when the parent owns the session.
+
+When approval is required the worker withholds draft text, offers `approve` and issues a new question after edits. Finish cannot bypass approval. Other services can use their own actions and completion policies.
+
+### Resume the timeline
 
 Use the existing status, history and server-sent events (SSE) routes. Resume history with `after` or SSE with `Last-Event-ID` using the last processed **status event ID**. Never use the receipt offset or revision as a replay cursor. On a gap, check latest status and restart from retained history. A missing decision remains unconfirmed. See the [Protocol wire contracts](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/README.md).
 
@@ -123,6 +140,6 @@ To summarize the completed translation, submit its text under a new ID such as `
 | --- | --- |
 | `parent_service` | `translate` |
 | `parent_task_id` | `translate~42` |
-| `parent_revision` | `2` |
+| `parent_revision` | `3` |
 
 Authorize each task separately. The [Studio](https://github.com/Relayna/relayna-studio/blob/main/docs/index.md) preview shows a read-only timeline from status history. Answer questions in the originating client.
