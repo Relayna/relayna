@@ -6,6 +6,8 @@ Use [Relayna SDK](https://github.com/Relayna/relayna-sdk) for Python runtime and
 - [Studio installation and release channels](https://github.com/Relayna/relayna-studio/blob/main/docs/releases.md) use `studio-vX.Y.Z` tags. Use the paired backend and frontend artifacts.
 - [Deploy's source lock](https://github.com/Relayna/relayna-deploy/blob/main/sources.json) pins a tested set of component sources for the reference stack.
 
+The [portable services migration](portable-services.md#migrate-an-existing-service) applies to coordinated preview builds. Existing SDK clients and workers can keep their current routes, broker configuration and package versions.
+
 If an application installed the SDK from GitHub `relayna` **main**, point it to a reviewed SDK revision in `https://github.com/Relayna/relayna-sdk.git`. Studio source builds resolve the SDK version from the Studio backend lockfile.
 
 Version 1.14.0 is available from the component repositories. Download the Python wheel and source distribution from [Relayna SDK 1.14.0](https://github.com/Relayna/relayna-sdk/releases/tag/sdk-v1.14.0). Get the backend wheel and the paired backend and frontend image references from [Relayna Studio 1.14.0](https://github.com/Relayna/relayna-studio/releases/tag/studio-v1.14.0).

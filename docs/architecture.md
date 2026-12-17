@@ -1,6 +1,6 @@
 # Ecosystem architecture
 
-Relayna lets an application submit a durable task through Gateway and lets an SDK worker execute it through Spooltail. Cell can isolate the execution. Studio assembles the evidence operators need to investigate it.
+In the [reference stack](quickstart.md), an application submits a task through Gateway and an SDK worker receives it through Spooltail. Cell can isolate the execution. Studio assembles the evidence operators need to investigate it. The [portable preview](#choose-a-backend-per-service) also supports RabbitMQ + Redis.
 
 ```mermaid
 flowchart LR
@@ -28,6 +28,26 @@ A supported cancellation request records intent. The worker reports the terminal
 
 In the [interactive tasks preview](interactive-tasks.md), a worker can ask a question and release its lease while it waits. The application saves its progress, Spooltail records the reply, and the worker reports its decision on the same task timeline. Each service opts in independently.
 
+## Choose a backend per service
+
+In the [portable services preview](portable-services.md), each registration points to one SDK service. Its **mode** determines which requests a client can send. Its **backend** determines how the SDK delivers work and stores task state. A standard queue worker can share a workflow with a conversational service. Both can use the same backend or different ones.
+
+```mermaid
+flowchart TD
+    Caller["Application or coordinator"] -->|"Scoped request"| Gateway["Gateway"]
+    Gateway -->|"Task HTTP API and SSE"| Service["RelaynaService"]
+    Service -->|"spooltail"| Native["Spooltail"]
+    Service -->|"rabbitmq_redis"| Pair["RabbitMQ + Redis"]
+    Native -->|"SDK task context"| Handler["Handler"]
+    Pair -->|"SDK task context"| Handler
+```
+
+The SDK presents the same handler interface on either path. Clients use [capability discovery](portable-services.md#discover-a-service) to find forms, actions, cancellation and replay. A browser never needs broker credentials or a direct feedback socket.
+
+On the RabbitMQ + Redis path, the SDK records the task and schedules delivery in Redis. RabbitMQ carries a persistent dispatch ticket. The worker checks the ticket against Redis to claim the task. If a publisher loses confirmation and sends the ticket twice, only one claim can succeed. Redis also records status, feedback and deadlines. Treat it as durable application storage and prevent eviction of task data.
+
+The coordinator owns the conversation across registrations. For example, it can pass a completed report to a reviewer and submit the approved text for summarization. It waits for the reviewer's terminal result even when it has a receipt for the approval. Each step has its own task ID, history cursor and authorization check.
+
 ## Where conversation happens
 
 In the [conversational services preview](conversational-services.md), Cortex shows the conversation and links each step to its task. Deploy's coordinator acts as the caller. It remembers earlier turns, discovers authorized services through Gateway and decides whether to send an interaction or start another task. It can use fixed rules or a configured planner. A service only needs to understand free text when it offers that capability itself.
@@ -41,7 +61,7 @@ In the [conversational services preview](conversational-services.md), Cortex sho
 
 A **conversation** groups turns and tasks for one owner. A **task** is one service's durable unit of work. An **execution** is a run of that work. A worker can resume after a question, retry a failed attempt or recompute a draft under the same task ID. Once the task ends, a follow-up that needs more work starts a new task. Keep the parent link so the user can trace the result back to its inputs.
 
-The preview gives each service a separate Gateway registration, key and set of broker topics. The coordinator keeps credentials out of the browser and checks session ownership before passing results between tasks. Use Cortex to make decisions and Studio to inspect the resulting task events.
+The preview gives each service a separate Gateway registration, key and private work and status storage. The coordinator keeps credentials out of the browser and checks session ownership before passing results between tasks. Use Cortex to make decisions and Studio to inspect the resulting task events.
 
 ### How a workflow advances
 
@@ -58,6 +78,7 @@ This graph describes dependencies across services. Within a task, a separate [re
 | Information | Owner |
 | --- | --- |
 | Work delivery, lease fencing, committed status, and task history | Spooltail in the native profile |
+| Portable RabbitMQ + Redis delivery, ownership and replay | RabbitMQ for dispatch tickets. Redis for the work record, claim, status, feedback and cancellation. |
 | Conversation messages, task links, pending steps, source review, workflow generations and idle state | Deploy coordinator in the conversation preview |
 | Editable task state and published snapshots | Preview worker's SQLite store. Clients reconstruct published revisions from retained status events. |
 | Handler behavior and application side effects | Agent application and its SDK worker |
@@ -66,13 +87,13 @@ This graph describes dependencies across services. Within a task, a separate [re
 | Service registry, investigation views, and operational projections | Studio |
 | Versioned HTTP, event, and identity contracts | Relayna Protocol |
 
-A lease can expire and another worker can run the task again. Use a stable application idempotency key for external side effects. Atomic broker completion fences stale lease holders and gives clients a durable terminal result.
+A worker can run the same task again after a failure. Use a stable application idempotency key for external side effects. Spooltail's atomic broker completion fences stale lease holders. On RabbitMQ + Redis, account for redelivery and recover both stores together. The portable API makes no cross-store transaction guarantee.
 
 Studio runs off the execution path. An operator can recover task evidence when Studio returns and the underlying sources still retain it. Previously accepted work can continue through a Gateway outage if the handler's dependencies are available. When Spooltail is unavailable, durable claims and settlements pause until it recovers.
 
 ### Waiting and recovery in the preview
 
-A worker checkpoints its draft, feedback cursor and outstanding question before releasing the lease. With `WORKER_WAKE=1` on the worker and `SPOOLTAIL_WAKE_DEFERRED=1` on the broker, feedback or cancellation can wake deferred work early. A deadline still matters for an unanswered question. After reclaim, the worker rechecks the revision and question, then [seals feedback](interactive-tasks.md#how-the-worker-resumes-safely) before completion.
+A worker checkpoints its draft, feedback cursor and outstanding question before deferring work. On Spooltail, with `WORKER_WAKE=1` on the worker and `SPOOLTAIL_WAKE_DEFERRED=1` on the broker, feedback or cancellation can wake deferred work early. A deadline still matters for an unanswered question. After reclaim, the worker rechecks the revision and question, then [seals feedback](interactive-tasks.md#how-the-worker-resumes-safely) before completion.
 
 The coordinator can resume pending work from its SQLite state after a restart. Keep the coordinator, broker and worker volumes together. A browser disconnect only closes a view. [Reconnect to the conversation](conversational-services.md#resume-a-conversation) to find the current task IDs, then use task history to confirm individual decisions.
 
@@ -82,7 +103,7 @@ Before sizing a deployment, also measure open event streams, wake-to-decision la
 
 ## Observability and usage
 
-Use the task ID and attempt ID to associate broker events with execution evidence. A trace ID connects request spans and logs where telemetry is configured. Store durable lifecycle events in Spooltail and retain detailed metrics, logs, and traces in their observability backends. Keep sandbox audit evidence in the Cell audit journal and large results in application-managed artifact storage.
+Use the task ID and attempt ID to associate broker events with execution evidence. A trace ID connects request spans and logs where telemetry is configured. Keep durable lifecycle events in the service's task store and detailed metrics, logs, and traces in their observability backends. Keep sandbox audit evidence in the Cell audit journal and large results in application-managed artifact storage.
 
 Gateway meters task and inference requests according to the configured policy. Studio can display correlated request usage alongside execution evidence. Broader per-task accounting for tools, compute, and storage is described in the [roadmap](roadmap.md).
 

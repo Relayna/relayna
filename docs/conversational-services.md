@@ -6,6 +6,7 @@ Ask for a summary, check the sources first and adjust the translation without re
 
 - **Four-service walkthrough.** The `feat/conversational-services-v1` drafts support source review, task messages and whole-draft restore. Use the `conversation` profile with `INTERACTIVE_CONVERSATION=1`.
 - **Advanced walkthroughs.** Use the `feat/advanced-conversations` drafts for parallel searches, selective restore and revision usage. Add the `workflows` profile and `INTERACTIVE_WORKFLOWS=1` to the conversation setup. Check that `GET /api/services` reports `workflows_enabled: true` and lists the services you plan to use.
+- **Portable services.** The [portable preview](portable-services.md) adds a choice of Spooltail or RabbitMQ + Redis for each service. It runs `report` in standard mode and adds an interactive `review` worker. Both can participate in a conversation without accepting task messages.
 
 Use synthetic text. The fixture walkthroughs work without a planner or provider key. Only the [live streaming example](#watch-a-model-stream) needs a model. Cortex manages the demo session. For direct calls to the coordinator, send the same random UUID in `X-Demo-Session` on every request.
 
@@ -110,7 +111,7 @@ The coordinator's `GET /api/services` lists each service ID, its interaction sch
 }
 ```
 
-All fields are required when a service opts in. The [SDK service](https://github.com/Relayna/relayna-sdk/blob/main/docs/spooltail.md) supplies both `interaction` and `conversation` to `create_spooltail_status_router`. The interaction descriptor can have an empty `actions` list. Keep the [structured interaction controls](interactive-tasks.md) and ordinary task history available to older services. Only offer actions supported by the current task state.
+All fields are required when a service opts in. The original [Spooltail integration](https://github.com/Relayna/relayna-sdk/blob/main/docs/spooltail.md) supplies both `interaction` and `conversation` to `create_spooltail_status_router`. With [RelaynaService](portable-services.md#build-a-standard-worker), choose `conversational` mode and supply both descriptors. The interaction descriptor can have an empty `actions` list. Keep the [structured interaction controls](interactive-tasks.md) and ordinary task history available to older services. Only offer actions supported by the current task state.
 
 | Strategy | When to use it |
 | --- | --- |
