@@ -6,7 +6,11 @@ Relayna runs asynchronous agent tasks. Applications submit work through Gateway,
 
 ## Where to start
 
-To see the components work together, [run the local reference stack](docs/quickstart.md). The smoke test submits an echo task and prints a task ID you can look up in Studio. To try a single component, choose a guide below.
+To see the components work together, [run the local reference stack](docs/quickstart.md). The smoke test submits an echo task and prints a task ID you can look up in Studio.
+
+The [interactive tasks preview](docs/interactive-tasks.md) follows a translation that pauses for clarification. It requires a service that opts in and the coordinated draft builds.
+
+To try a single component, choose a guide below.
 
 | Repository | Responsibility | First step |
 | --- | --- | --- |

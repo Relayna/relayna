@@ -26,6 +26,8 @@ flowchart LR
 
 A supported cancellation request records intent. The worker reports the terminal outcome, so clients should follow status or events to confirm cancellation.
 
+In the [interactive tasks preview](interactive-tasks.md), a worker can ask a question and release its lease while it waits. The application saves its progress, Spooltail records the reply, and the worker reports its decision on the same task timeline. Each service opts in independently.
+
 ## Sources of truth
 
 | Information | Owner |
