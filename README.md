@@ -10,7 +10,7 @@ To see the components work together, [run the local reference stack](docs/quicks
 
 The [interactive tasks preview](docs/interactive-tasks.md) follows a translation that pauses for clarification. It requires a service that opts in and the coordinated draft builds.
 
-In the [conversational services preview](docs/conversational-services.md), search for sources, remove duplicates, review the list and turn a Thai translation into a three-bullet summary. Each service runs its own task in the same conversation.
+In the [conversational services preview](docs/conversational-services.md), review sources and turn a Thai translation into a three-bullet summary. With workflows enabled, [run two searches in parallel](docs/conversational-services.md#run-two-searches-in-parallel) and rerun one without repeating the other.
 
 To try a single component, choose a guide below.
 

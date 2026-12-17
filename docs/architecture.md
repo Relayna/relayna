@@ -37,18 +37,28 @@ In the [conversational services preview](conversational-services.md), Cortex sho
 | Native deterministic worker | The caller supplies structured input. The SDK worker applies fixed rules. | `filter` removes duplicate sources locally or in Cell. |
 | Native AI worker | The worker can use a model for the result and interpret follow-up messages within its task. | `summarize` can use a model or extract sentences offline. |
 | Agent service | An agent behind the SDK can plan its own steps, choose permitted tools and ask for clarification. | A research agent could decide what evidence to gather. |
-| External HTTP adapter | The caller supplies parameters. A configured SDK adapter maps them to an existing API and normalizes the response. | `search` returns sources without changes to the upstream API. |
+| External HTTP adapter | A configured SDK worker maps validated parameters to an existing API and normalizes the response. | `search` reads sources with GET. The optional `report` fixture formats text with a read-only POST. |
 
 A **conversation** groups turns and tasks for one owner. A **task** is one service's durable unit of work. An **execution** is a run of that work. A worker can resume after a question, retry a failed attempt or recompute a draft under the same task ID. Once the task ends, a follow-up that needs more work starts a new task. Keep the parent link so the user can trace the result back to its inputs.
 
 The preview gives each service a separate Gateway registration, key and set of broker topics. The coordinator keeps credentials out of the browser and checks session ownership before passing results between tasks. Use Cortex to make decisions and Studio to inspect the resulting task events.
+
+### How a workflow advances
+
+With workflows enabled, the coordinator stores a directed acyclic graph in the conversation. Each **node** names a discovered, authorized, read-only service and its inputs. A node can outlive several task IDs. Its **generation** identifies which run of that node can supply input to the next step.
+
+1. **Dispatch ready nodes.** Independent searches can start together. A summary that depends on both waits for both tasks to complete. The coordinator passes their results as data to a compatible `text` field. Each submission goes through Gateway.
+2. **Wait for decisions.** Status events drive progress. The worker handles questions and edits within its task. A partial result, an editable draft or an outstanding approval keeps dependent nodes waiting. Only a successful terminal result can satisfy a dependency.
+3. **Replace a branch.** A [rerun](conversational-services.md#rerun-one-branch) invalidates the selected node and its descendants. The coordinator requests cancellation of obsolete work and schedules replacements as their inputs become ready. A late result from an old generation cannot release the join. Other branches keep their task IDs and results.
+
+This graph describes dependencies across services. Within a task, a separate [revision history](conversational-services.md#track-drafts-and-select-a-revision) records how one draft led to another. Restoring a paragraph changes the draft on the same task. Rerunning a node starts fresh work.
 
 ## Sources of truth
 
 | Information | Owner |
 | --- | --- |
 | Work delivery, lease fencing, committed status, and task history | Spooltail in the native profile |
-| Conversation messages, task links, pending steps and source review | Deploy coordinator in the conversation preview |
+| Conversation messages, task links, pending steps, source review, workflow generations and idle state | Deploy coordinator in the conversation preview |
 | Editable task state and published snapshots | Preview worker's SQLite store. Clients reconstruct published revisions from retained status events. |
 | Handler behavior and application side effects | Agent application and its SDK worker |
 | Caller identity, service grants, model policy, and request usage | Gateway |
@@ -60,10 +70,22 @@ A lease can expire and another worker can run the task again. Use a stable appli
 
 Studio runs off the execution path. An operator can recover task evidence when Studio returns and the underlying sources still retain it. Previously accepted work can continue through a Gateway outage if the handler's dependencies are available. When Spooltail is unavailable, durable claims and settlements pause until it recovers.
 
+### Waiting and recovery in the preview
+
+A worker checkpoints its draft, feedback cursor and outstanding question before releasing the lease. With `WORKER_WAKE=1` on the worker and `SPOOLTAIL_WAKE_DEFERRED=1` on the broker, feedback or cancellation can wake deferred work early. A deadline still matters for an unanswered question. After reclaim, the worker rechecks the revision and question, then [seals feedback](interactive-tasks.md#how-the-worker-resumes-safely) before completion.
+
+The coordinator can resume pending work from its SQLite state after a restart. Keep the coordinator, broker and worker volumes together. A browser disconnect only closes a view. [Reconnect to the conversation](conversational-services.md#resume-a-conversation) to find the current task IDs, then use task history to confirm individual decisions.
+
+**Scale boundary.** The Compose preview uses one coordinator process and local state. The advanced draft of the [Spooltail verification guide](https://github.com/Relayna/relayna-spooltail/blob/main/docs/verify.md) describes a test that parks 2,000 jobs, restarts the broker and wakes jobs one at a time. That test measures broker recovery and serial wake latency. It cannot establish how many simultaneous conversations a deployment can serve.
+
+Before sizing a deployment, also measure open event streams, wake-to-decision latency under a burst of replies, checkpoint contention, retained history size and recovery after a coordinator restart. Cumulative text updates can store the same prefix many times. Account for that traffic separately from model tokens.
+
 ## Observability and usage
 
 Use the task ID and attempt ID to associate broker events with execution evidence. A trace ID connects request spans and logs where telemetry is configured. Store durable lifecycle events in Spooltail and retain detailed metrics, logs, and traces in their observability backends. Keep sandbox audit evidence in the Cell audit journal and large results in application-managed artifact storage.
 
 Gateway meters task and inference requests according to the configured policy. Studio can display correlated request usage alongside execution evidence. Broader per-task accounting for tools, compute, and storage is described in the [roadmap](roadmap.md).
+
+In the advanced preview, a worker can attach [render time and usage](conversational-services.md#account-for-a-revision) to a published version. Studio can show that evidence alongside the version's parent. A model request can span many progress events, and cancelled work can incur charges without producing a version. Reconcile provider billing and Gateway request records separately.
 
 See the [v1.0 task and event contracts](https://github.com/Relayna/relayna-protocol/tree/main/contracts/v1.0) for endpoint, payload, and cursor details.
