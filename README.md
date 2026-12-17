@@ -1,5 +1,7 @@
 # Relayna
 
+**Ecosystem guide 1.15.0** · [Changelog](CHANGELOG.md) · [Component versions](docs/releases.md)
+
 Relayna runs asynchronous agent tasks. In the reference stack, applications submit work through Gateway, SDK workers claim it from Spooltail, and operators follow each task in Studio. Cell can isolate the workload when it needs a sandbox.
 
 **[Quickstart](docs/quickstart.md)** · [Component guides](docs/components.md) · [Architecture](docs/architecture.md) · [Deployment profiles](docs/deployment-profiles.md) · [Roadmap](docs/roadmap.md)
@@ -10,7 +12,7 @@ To see the components work together, [run the local reference stack](docs/quicks
 
 To build a worker, [choose a service mode and backend](docs/portable-services.md). The portable preview supports standard, interactive and conversational services on both Spooltail and RabbitMQ + Redis. The Docker Desktop demo uses Spooltail for all six services.
 
-The [interactive tasks preview](docs/interactive-tasks.md) follows a translation that pauses for clarification. It requires a service that opts in and the coordinated draft builds.
+The [interactive tasks preview](docs/interactive-tasks.md) follows a translation that pauses for clarification. It requires a service that opts in and the matching [component builds](docs/releases.md).
 
 In the [conversational services preview](docs/conversational-services.md), review sources and turn a Thai translation into a three-bullet summary. With workflows enabled, [run two searches in parallel](docs/conversational-services.md#run-two-searches-in-parallel) and rerun one without repeating the other.
 

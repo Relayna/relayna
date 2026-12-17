@@ -2,7 +2,7 @@
 
 **Standard, interactive and conversational services all work on Spooltail or RabbitMQ + Redis in this preview.** Choose a mode for the decisions a caller can make. Choose a backend for work delivery and task storage. The same Python handler can run on either backend.
 
-Use the coordinated `feat/portable-services` drafts of SDK, Protocol, Gateway, Studio, Examples, Deploy and Cortex. Component links open the default branches. Switch to the draft for preview code, commands and schemas. The [pinned quickstart](quickstart.md) still runs the Spooltail echo example.
+Use the [matching component sources](releases.md) for preview code, commands and schemas. The [pinned quickstart](quickstart.md) still runs the Spooltail echo example.
 
 ## Choose a mode
 
@@ -153,7 +153,7 @@ For FastAPI, mount `app.include_router(service.router())` behind application aut
 
 ## Discover a service
 
-Use Protocol's [SDK OpenAPI](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/openapi.yaml), [Gateway OpenAPI](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/gateway.openapi.yaml) and [capability schema](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/schemas/service-capability.schema.json). On `feat/portable-services`, see the six discovery examples in SDK OpenAPI and `contracts/v1.0/schemas/service-profile.schema.json` for the exact form constraints.
+Use Protocol's [SDK OpenAPI](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/openapi.yaml), [Gateway OpenAPI](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/gateway.openapi.yaml) and [capability schema](https://github.com/Relayna/relayna-protocol/blob/main/contracts/v1.0/schemas/service-capability.schema.json). See the six discovery examples in SDK OpenAPI and `contracts/v1.0/schemas/service-profile.schema.json` for the exact form constraints.
 
 Read `GET /relayna/capabilities` through each authorized [Gateway registration](https://github.com/Relayna/relayna-gateway/blob/main/docs/relayna-task-services.md) at `GET /services/{service}/relayna/capabilities`. Use the registration ID for routing. Validate the following together.
 

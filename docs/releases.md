@@ -1,5 +1,25 @@
 # Releases and monorepo migration
 
+## Ecosystem guide 1.15.0
+
+These are source versions for the portable demo. Check each repository's release page before relying on a published wheel, tag or image. Record the exact source commits when building locally. The [quickstart](quickstart.md) keeps its verified Deploy revision and original component pins.
+
+| Component | Source version | Compatibility |
+| --- | --- | --- |
+| SDK | 1.18.0 | Standard, interactive and conversational handlers on both task backends |
+| Spooltail | 0.1.0 | Use the matching Python client for deferred work. Back up stopped volumes before the first start. |
+| Gateway | 1.10.0 | Task grants for all modes and separate conversation access for revision usage |
+| Studio | 1.17.0 | Upgrade backend and frontend together for portable history |
+| Cell | 0.3.0 | Optional isolated summary and filter workloads |
+| Cortex | 0.2.0 | Enable the Relayna workspace in the frontend build |
+| Protocol | 1.1.0 | SDK and Gateway OpenAPI documents retain v1.0 task envelopes |
+| Examples | 0.1.0 | Six workers with separate service identities |
+| Deploy | 0.2.0 | Compose preview with Spooltail by default. The Helm chart packages the reference stack. |
+
+For a queue-only service, start in standard mode. For interactive or conversational work, check advertised actions and persist the state needed to resume. Switching task backends requires draining existing work and starting with separate storage. See the [migration checklist](portable-services.md#migrate-an-existing-service).
+
+## Component releases and archives
+
 Use [Relayna SDK](https://github.com/Relayna/relayna-sdk) for Python runtime and transport development. The installed Python distribution is still named `relayna`. Use [Relayna Studio](https://github.com/Relayna/relayna-studio) for the backend, web application, and deployment docs. The backend distribution is named `relayna-studio`.
 
 - [SDK installation and release channels](https://github.com/Relayna/relayna-sdk/blob/main/docs/releases.md) use `sdk-vX.Y.Z` tags.

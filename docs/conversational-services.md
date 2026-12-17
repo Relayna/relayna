@@ -2,10 +2,10 @@
 
 Ask for a summary, check the sources first and adjust the translation without repeating the original request. The conversation keeps the context. Each service gets a separate task with its own permissions and history.
 
-**Preview setup.** Component links open the default branches. Switch to the coordinated drafts before following `docs/interactive.md` in [Deploy](https://github.com/Relayna/relayna-deploy) and `interactive/README.md` in [Examples](https://github.com/Relayna/relayna-examples). Start a fresh local Compose project with the matching Cortex client and `INTERACTIVE_WINDOW_SECONDS=manual`. The [pinned quickstart](quickstart.md) still runs the echo example.
+**Preview setup.** Use the [matching source versions](releases.md) and follow `docs/interactive.md` in [Deploy](https://github.com/Relayna/relayna-deploy) and `interactive/README.md` in [Examples](https://github.com/Relayna/relayna-examples). Start a fresh local Compose project with the matching Cortex client and `INTERACTIVE_WINDOW_SECONDS=manual`. The [pinned quickstart](quickstart.md) still runs the echo example.
 
-- **Four-service walkthrough.** The `feat/conversational-services-v1` drafts support source review, task messages and whole-draft restore. Use the `conversation` profile with `INTERACTIVE_CONVERSATION=1`.
-- **Advanced walkthroughs.** Use the `feat/advanced-conversations` drafts for parallel searches, selective restore and revision usage. Add the `workflows` profile and `INTERACTIVE_WORKFLOWS=1` to the conversation setup. Check that `GET /api/services` reports `workflows_enabled: true` and lists the services you plan to use.
+- **Four-service walkthrough.** The conversation profile supports source review, task messages and whole-draft restore. Use the `conversation` profile with `INTERACTIVE_CONVERSATION=1`.
+- **Advanced walkthroughs.** Enable workflows for parallel searches, selective restore and revision usage. Add the `workflows` profile and `INTERACTIVE_WORKFLOWS=1` to the conversation setup. Check that `GET /api/services` reports `workflows_enabled: true` and lists the services you plan to use.
 - **Portable services.** The [portable preview](portable-services.md) adds a choice of Spooltail or RabbitMQ + Redis for each service. It runs `report` in standard mode and adds an interactive `review` worker. Both can participate in a conversation without accepting task messages.
 
 Use synthetic text. The fixture walkthroughs work without a planner or provider key. Only the [live streaming example](#watch-a-model-stream) needs a model. Cortex manages the demo session. For direct calls to the coordinator, send the same random UUID in `X-Demo-Session` on every request.
