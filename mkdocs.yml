@@ -37,6 +37,7 @@ nav:
   - Component directory: components.md
   - Architecture: architecture.md
   - Interactive tasks (preview): interactive-tasks.md
+  - Conversational services (preview): conversational-services.md
   - Deployment profiles: deployment-profiles.md
   - Releases and migration: releases.md
   - Roadmap: roadmap.md

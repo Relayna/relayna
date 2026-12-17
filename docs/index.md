@@ -7,6 +7,7 @@ Relayna runs asynchronous agent tasks. Start with the [local quickstart](quickst
 - **Run the stack.** [Deploy](https://github.com/Relayna/relayna-deploy) provides Compose and Helm configurations. [Examples](https://github.com/Relayna/relayna-examples) shows how to submit a task and run a worker.
 - **Build a worker.** Use the Python [SDK](https://github.com/Relayna/relayna-sdk) to write a handler. In the reference stack, [Spooltail](https://github.com/Relayna/relayna-spooltail) leases work to the handler and stores task events.
 - **Try interactive tasks (preview).** [Follow a translation](interactive-tasks.md) from a worker's question to an answer, a revised result, and a separate summary task. This requires the coordinated draft builds.
+- **Combine services in a conversation (preview).** [Review search results](conversational-services.md) before translation, compare drafts and pass a chosen revision to a summary task.
 - **Control access and execution.** [Gateway](https://github.com/Relayna/relayna-gateway) applies access policy to task and model requests. [Cell](https://github.com/Relayna/relayna-cell) can run the workload in a sandbox.
 - **Trace a task.** Use [Studio](https://github.com/Relayna/relayna-studio) to inspect the task timeline and [Protocol](https://github.com/Relayna/relayna-protocol) to interpret the status and result fields.
 

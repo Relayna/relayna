@@ -4,6 +4,8 @@ A translation worker asks which meaning of “bank” to use. The caller answers
 
 **Preview.** The [pinned quickstart](quickstart.md) still runs the echo example. For this walkthrough, use the coordinated `feat/interactive-tasks-v1` drafts of [Deploy](https://github.com/Relayna/relayna-deploy), [Examples](https://github.com/Relayna/relayna-examples), Gateway, SDK and Spooltail (broker and Python client). Component links open the default branches. Switch to the drafts for preview instructions.
 
+For a conversation spanning several services, see [Conversational services](conversational-services.md). That preview builds on these controls and adds service messages, streaming drafts and a separate history of content revisions.
+
 ## Discover what the service supports
 
 **Each service opts in.** Registering an existing task service leaves its behavior unchanged. For each authorized [Gateway registration](https://github.com/Relayna/relayna-gateway/blob/main/docs/relayna-task-services.md), read `GET /services/{service}/relayna/capabilities`. Use the registration name as the service ID. Look for **both** additions to the SDK's `GET /relayna/capabilities` response.
