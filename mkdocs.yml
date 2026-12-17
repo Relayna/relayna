@@ -36,6 +36,7 @@ nav:
   - Quickstart: quickstart.md
   - Component directory: components.md
   - Architecture: architecture.md
+  - Portable services (preview): portable-services.md
   - Interactive tasks (preview): interactive-tasks.md
   - Conversational services (preview): conversational-services.md
   - Deployment profiles: deployment-profiles.md

@@ -13,6 +13,8 @@ Adopt the components your application needs. These profiles describe integration
 
 Start with the [SDK Spooltail guide](https://github.com/Relayna/relayna-sdk/blob/main/docs/spooltail.md). The SDK also supports independent deployments with [RabbitMQ and Redis](https://github.com/Relayna/relayna-sdk/blob/main/docs/getting-started.md).
 
+**Portable services preview.** Choose a [mode and backend per service](portable-services.md) independently of these deployment profiles. The opt-in Compose demo uses Gateway and Studio and runs all six registrations on Spooltail. Use a [separate disposable project](portable-services.md#test-both-backends) for RabbitMQ + Redis. The pinned quickstart and Helm chart keep their existing configuration.
+
 ## Profile 2 · Connect Studio
 
 Deploy [Studio](https://github.com/Relayna/relayna-studio/blob/main/docs/studio-backend.md) with its PostgreSQL and Redis dependencies. Register a reachable SDK service endpoint and let Studio discover its capabilities. Use the capabilities to confirm which history, execution, and recovery views are available.

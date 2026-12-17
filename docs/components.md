@@ -9,6 +9,8 @@ Use the [Relayna ecosystem repository](https://github.com/Relayna/relayna) for t
 
 ## Build and debug a worker
 
+For the [portable services preview](portable-services.md), start with the [SDK example](portable-services.md#build-a-standard-worker) and check the [API contracts](portable-services.md#discover-a-service) before enabling controls in a client.
+
 - **[SDK](https://github.com/Relayna/relayna-sdk)** ([documentation](https://relayna.github.io/relayna-sdk/)) connects Python handlers to a broker. Run a first task with [Spooltail](https://github.com/Relayna/relayna-sdk/blob/main/docs/quickstart-spooltail.md) or [RabbitMQ and Redis](https://github.com/Relayna/relayna-sdk/blob/main/docs/quickstart-rabbitmq.md). See the [integration guide](https://github.com/Relayna/relayna-sdk/blob/main/docs/getting-started.md) for FastAPI and worker setup.
 - **[Spooltail](https://github.com/Relayna/relayna-spooltail)** ([documentation](https://relayna.github.io/relayna-spooltail/)) stores work and event history. Follow the [worker example](https://github.com/Relayna/relayna-spooltail/blob/main/examples/worker.py) from claim to completion. If a task stalls, inspect its lease and events in the [broker dashboard](https://github.com/Relayna/relayna-spooltail/blob/main/docs/dashboard.md).
 

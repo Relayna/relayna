@@ -2,9 +2,9 @@
 
 A translation worker asks which meaning of “bank” to use. The caller answers, then changes the target language. Both decisions belong to the same translation task. A request to summarize the translation starts a new task.
 
-**Preview.** The [pinned quickstart](quickstart.md) still runs the echo example. For this walkthrough, use the coordinated `feat/interactive-tasks-v1` drafts of [Deploy](https://github.com/Relayna/relayna-deploy), [Examples](https://github.com/Relayna/relayna-examples), Gateway, SDK and Spooltail (broker and Python client). Component links open the default branches. Switch to the drafts for preview instructions.
+**Preview.** The [pinned quickstart](quickstart.md) still runs the echo example. For this walkthrough, use the [matching source versions](releases.md) of [Deploy](https://github.com/Relayna/relayna-deploy), [Examples](https://github.com/Relayna/relayna-examples), Gateway, SDK and Spooltail (broker and Python client).
 
-For a conversation spanning several services, see [Conversational services](conversational-services.md). That preview builds on these controls and adds service messages, streaming drafts and a separate history of content revisions.
+For a conversation spanning several services, see [Conversational services](conversational-services.md). For an approval without chat or a draft, try the [portable review worker](portable-services.md#try-all-three-modes) on Spooltail or RabbitMQ + Redis. The broker-specific setup below describes the original Spooltail preview.
 
 ## Discover what the service supports
 
